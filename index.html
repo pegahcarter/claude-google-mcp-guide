@@ -3,22 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Connect Google Tasks to Claude with your own Google Cloud project</title>
-<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#222}code{background:#f0f0f0;padding:.1em .3em;border-radius:3px}</style>
+<meta name="description" content="Connect Claude to Gmail, Drive, Calendar, Tasks and other Google services with your own Google Cloud project.">
+<title>Connect Claude to Google with your own Google Cloud project</title>
 </head>
 <body>
-<h1>Connect Google Tasks to Claude with your own Google Cloud project</h1>
-<p>This is a how-to guide. It does not run a service and it does not collect, store or process any data. Each person follows the steps with their own Google account and their own Google Cloud project, so nobody signs in through anyone else's app.</p>
-<h2>Steps</h2>
-<ol>
-<li>In <a href="https://console.cloud.google.com/">Google Cloud Console</a>, create a project and enable the <strong>Google Tasks API</strong>.</li>
-<li>Under <strong>Google Auth Platform</strong>, set up Branding (app name, support email, a home page and a privacy policy link) and choose the <strong>External</strong> user type.</li>
-<li>Under <strong>Data Access</strong>, add the Tasks scope: <code>https://www.googleapis.com/auth/tasks</code>.</li>
-<li>Under <strong>Clients</strong>, create a <strong>Web application</strong> client. Add this authorized redirect URI: <code>https://claude.ai/api/mcp/auth_callback</code>.</li>
-<li>In claude.ai, add a custom connector with the URL <code>https://tasksmcp.googleapis.com/mcp/v1</code>. Enter your client ID and client secret in the connector's advanced settings, then sign in with Google.</li>
-</ol>
-<h2>Important: the 7 day expiry</h2>
-<p>While an External app has the publishing status <strong>Testing</strong>, Google expires sign-ins after 7 days (<a href="https://developers.google.com/identity/protocols/oauth2#expiration">Google's documentation</a>). Under <strong>Audience</strong>, choose <strong>Publish app</strong> to move it to In production. Google may show an "unverified app" screen the first time you sign in to your own app. Keep your client secret private and never share it.</p>
-<p><a href="privacy.html">Privacy policy</a></p>
+<div id="root"></div>
+<noscript>
+<p>This guide needs JavaScript. See <a href="https://developers.google.com/workspace/guides/configure-mcp-servers">Google's setup guide</a> or the <a href="privacy.html">privacy policy</a>.</p>
+</noscript>
+<script type="module" src="/src/main.jsx"></script>
 </body>
 </html>
