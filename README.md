@@ -42,3 +42,7 @@ pnpm dev
 A Personal mode client needs no home page or privacy policy. For an External app, use your own `<username>.github.io/<repo>/` links on your Google Cloud Branding page and add `<username>.github.io` under Authorized domains.
 
 Do not point your Google Cloud app at someone else's copy of these pages. Google expects the home page and privacy policy to belong to the app owner.
+
+## License
+
+[MIT](LICENSE)
