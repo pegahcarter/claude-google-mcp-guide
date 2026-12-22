@@ -7,22 +7,24 @@ const service = (id, name, scopes, extra = {}) => ({
   url: `https://${id}mcp.googleapis.com/mcp/v1`,
   apis: [`${id}.googleapis.com`, `${id}mcp.googleapis.com`],
   scopes: scopes.map((s) => `https://www.googleapis.com/auth/${s}`),
+  builtIn: false,
   ...extra,
 })
 
 export const SERVICES = [
   service('gmail', 'Gmail', ['gmail.readonly', 'gmail.compose', 'gmail.modify', 'gmail.settings.basic'], {
+    builtIn: true,
     note: 'gmail.settings.basic is only needed to create filters.',
   }),
-  service('drive', 'Drive', ['drive.readonly', 'drive.file']),
-  service('docs', 'Docs', ['drive.readonly', 'drive.file', 'documents.readonly', 'documents']),
-  service('sheets', 'Sheets', ['drive.readonly', 'drive.file', 'spreadsheets.readonly', 'spreadsheets']),
-  service('slides', 'Slides', ['drive.readonly', 'drive.file', 'presentations.readonly', 'presentations']),
+  service('drive', 'Drive', ['drive.readonly', 'drive.file'], { builtIn: true }),
+  service('docs', 'Docs', ['drive.readonly', 'drive.file', 'documents.readonly', 'documents'], { builtIn: true }),
+  service('sheets', 'Sheets', ['drive.readonly', 'drive.file', 'spreadsheets.readonly', 'spreadsheets'], { builtIn: true }),
+  service('slides', 'Slides', ['drive.readonly', 'drive.file', 'presentations.readonly', 'presentations'], { builtIn: true }),
   service(
     'calendar',
     'Calendar',
     ['calendar.calendarlist.readonly', 'calendar.events.freebusy', 'calendar.events.readonly', 'calendar.events'],
-    { apis: ['calendar-json.googleapis.com', 'calendarmcp.googleapis.com'] },
+    { builtIn: true, apis: ['calendar-json.googleapis.com', 'calendarmcp.googleapis.com'] },
   ),
   service(
     'chat',

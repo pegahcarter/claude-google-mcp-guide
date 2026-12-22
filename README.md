@@ -1,8 +1,28 @@
-# Google MCP setup guide (template)
+# Connect Claude to Gmail, Google Tasks, Calendar and Drive (MCP setup guide)
 
-A React guide and privacy page for connecting Claude to Google services (Gmail, Drive, Calendar, Tasks and more) with your own Google Cloud project.
+Set up Google's remote MCP servers as Claude custom connectors, with your own Google Cloud project and OAuth client.
 
-You only need your own project when Claude's built-in connectors do not cover what you want. Calendar questions work with the built-in connector; adding a to-do to Google Tasks needs a project.
+**[Open the guide](https://pegahcarter.github.io/claude-google-mcp-guide/)**: pick your services and copy the APIs, scopes and server URLs.
+
+## Do you need it?
+
+Claude has [built-in connectors](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) for some Google services, where you just sign in. Use your own project for Google Tasks, Chat or Contacts, or when a built-in connector does not do enough.
+
+## Google MCP server URLs
+
+| Service | MCP server URL | Built into Claude? |
+| --- | --- | --- |
+| Gmail | `https://gmailmcp.googleapis.com/mcp/v1` | Yes |
+| Drive | `https://drivemcp.googleapis.com/mcp/v1` | Yes |
+| Docs | `https://docsmcp.googleapis.com/mcp/v1` | Yes |
+| Sheets | `https://sheetsmcp.googleapis.com/mcp/v1` | Yes |
+| Slides | `https://slidesmcp.googleapis.com/mcp/v1` | Yes |
+| Calendar | `https://calendarmcp.googleapis.com/mcp/v1` | Yes |
+| Chat | `https://chatmcp.googleapis.com/mcp/v1` | No |
+| Tasks | `https://tasksmcp.googleapis.com/mcp/v1` | No |
+| People (contacts) | `https://people.googleapis.com/mcp/v1` | No |
+
+Source: [Google's setup guide](https://developers.google.com/workspace/guides/configure-mcp-servers).
 
 ## Develop
 
