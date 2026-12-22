@@ -1,5 +1,6 @@
 {
   "name": "claude-google-mcp-guide",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.28.13",
