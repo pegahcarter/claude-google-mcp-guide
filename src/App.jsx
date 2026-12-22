@@ -60,8 +60,9 @@ function SharedSteps({ selected }) {
         <Copy text={scopes.join('\n')} />
       </li>
       <li>
-        Under <strong>Clients</strong>, create a <strong>Web application</strong> client with this redirect URI, then
-        copy the client ID and secret:
+        Under <strong>Clients</strong>, create a <strong>Web application</strong> client, select{' '}
+        <strong>Use this client for an AI-powered agent</strong>, add this redirect URI, then copy the client ID and
+        secret:
         <Copy text={REDIRECT_URI} />
       </li>
     </>
