@@ -1,11 +1,11 @@
 {
-  "name": "google-mcp-guide",
+  "name": "claude-google-mcp-guide",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.28.13",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.js",
     "preview": "vite preview",
     "test": "node --test"
   },
