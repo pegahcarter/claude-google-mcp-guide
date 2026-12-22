@@ -76,7 +76,11 @@ export default function App() {
 
   return (
     <main>
-      <h1>Connect Claude to Google with your own Google Cloud project</h1>
+      <h1>Connect Claude to Gmail, Google Tasks, Calendar and Drive with MCP</h1>
+      <p>
+        A setup guide for Google’s MCP servers: pick the services you want and get the APIs, scopes and server URLs to
+        add to Claude as custom connectors, using your own Google Cloud project.
+      </p>
       <p>
         This is a how-to guide. It does not run a service and it does not collect, store or process any data. You follow
         the steps with your own Google account and your own Google Cloud project, so nobody signs in through anyone
@@ -158,6 +162,49 @@ export default function App() {
         </p>
       )}
       <p>Keep your client secret private and never share it.</p>
+
+      <h2>Google MCP server URLs for Claude</h2>
+      <div className="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>MCP server URL</th>
+              <th>Built into Claude?</th>
+            </tr>
+          </thead>
+          <tbody>
+            {SERVICES.map((s) => (
+              <tr key={s.id}>
+                <td>{s.name}</td>
+                <td>
+                  <code>{s.url}</code>
+                </td>
+                <td>{s.builtIn ? 'Yes' : 'No'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Troubleshooting</h2>
+      <h3>“redirect_uri_mismatch” when signing in</h3>
+      <p>
+        The client needs exactly <code>{REDIRECT_URI}</code> as an authorised redirect URI.
+      </p>
+      <h3>“Invalid token”, or “The caller does not have permission”</h3>
+      <p>
+        Check that the client has <strong>Use this client for an AI-powered agent</strong> selected, that both the API and
+        its MCP service are enabled in the project that owns the client, and that you finished signing in.
+      </p>
+      <h3>You have to sign in again after a week</h3>
+      <p>
+        An External app in Testing has its sign-ins expire after 7 days. See{' '}
+        <a href="https://developers.google.com/identity/protocols/oauth2#expiration">Google’s token expiry rules</a>.
+      </p>
+      <p>
+        More errors are covered in <a href={DOCS_URL}>Google’s setup guide</a>.
+      </p>
 
       <h2>Other Google products</h2>
       <p>
