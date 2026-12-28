@@ -157,9 +157,11 @@ export default function App() {
         <p>
           An External app in <strong>Testing</strong> has its sign-ins{' '}
           <a href="https://developers.google.com/identity/protocols/oauth2#expiration">expire after 7 days</a>. To stop
-          that, choose <strong>Audience &gt; Publish app</strong>. That needs a home page and privacy policy that belong
-          to you, and Google may show an “unverified app” screen or require{' '}
-          <a href="https://support.google.com/cloud/answer/13464323">verification</a>.
+          that, choose <strong>Audience &gt; Publish app</strong>. People then see an “unverified app” screen, and at most
+          100 can sign in, until Google <a href="https://support.google.com/cloud/answer/13464323">verifies the app</a>.
+          For that, the home page and privacy policy have to be on{' '}
+          <a href="https://support.google.com/cloud/answer/13807376">a domain you own</a>. Google can turn down a{' '}
+          <code>github.io</code> address as not registered to you.
         </p>
       )}
       <p>Keep your client secret private and never share it.</p>
@@ -214,9 +216,6 @@ export default function App() {
       </p>
       <p>
         Steps checked against <a href={DOCS_URL}>Google’s setup guide</a> on {CHECKED}. If they differ, follow Google.
-      </p>
-      <p>
-        <a href="privacy.html">Privacy policy</a>
       </p>
     </main>
   )
