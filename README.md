@@ -33,15 +33,9 @@ pnpm dev
 
 `pnpm test` checks the generated setup values and `pnpm build` writes the site to `dist/`. Service URLs, API names and scopes live in `src/services.js`.
 
-## Use it for your own app
+## Home page and privacy policy
 
-1. Click **Use this template** (or fork) to create your own copy under your own GitHub account.
-2. In your copy, set Settings > Pages > Source to **GitHub Actions**, then run the `pages` workflow.
-3. Edit `src/App.jsx` and `public/privacy.html` so they describe your own app.
-
-A Personal mode client needs no home page or privacy policy. For an External app, use your own `<username>.github.io/<repo>/` links on your Google Cloud Branding page and add `<username>.github.io` under Authorized domains.
-
-Do not point your Google Cloud app at someone else's copy of these pages. Google expects the home page and privacy policy to belong to the app owner.
+A Personal mode client works only for your own Google account and needs neither. An External app that other people sign in to needs both for [Google's verification](https://support.google.com/cloud/answer/13464323), on [a domain you own](https://support.google.com/cloud/answer/13807376). Google can turn down a `github.io` address as not registered to you.
 
 ## License
 

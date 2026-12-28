@@ -8,10 +8,10 @@ test('project and user sites get their Pages address', () => {
   assert.equal(pagesUrl(undefined), undefined)
 })
 
-test('sitemap lists the home and privacy pages', () => {
+test('sitemap lists the home page', () => {
   const xml = sitemap('https://octo.github.io/guide/')
   assert.deepEqual(
     [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]),
-    ['https://octo.github.io/guide/', 'https://octo.github.io/guide/privacy.html'],
+    ['https://octo.github.io/guide/'],
   )
 })
